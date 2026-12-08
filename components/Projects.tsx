@@ -12,57 +12,57 @@ import {
 
 const projects = [
   {
-    title: "NURA — Food Delivery",
+    title: "NURA — Food Delivery Platform",
     description:
-      "A food delivery platform bringing South Indian cuisine to customers through a simple online experience.",
+      "A food delivery experience designed to connect customers with South Indian cuisine through a simple and convenient online platform.",
     image: "/images/projects/nura-food.png",
     tags: ["Web Development", "Food Tech"],
     link: "https://nura-food-delivery.vercel.app/",
   },
   {
-    title: "FIRO — Shared Expenses",
+    title: "FIRO — Shared Expense Management",
     description:
-      "A platform for roommates to manage shared expenses and organize their living costs.",
+      "A shared expense management platform that helps roommates organize household costs and keep track of their shared spending.",
     image: "/images/projects/firo.png",
     tags: ["Full Stack", "Expense Management"],
     link: "https://firo-two.vercel.app/home",
   },
   {
-    title: "ForgeAI",
+    title: "ForgeAI — AI Product Builder",
     description:
-      "An AI-assisted product builder that transforms ideas into architectures, roadmaps and development plans.",
+      "An AI-assisted product planning tool that turns early-stage ideas into structured architectures, development roadmaps and actionable plans.",
     image: "/images/projects/forgeai.png",
     tags: ["AI", "Product Development"],
     link: "https://forge-ai-gold.vercel.app/",
   },
   {
-    title: "Neerwatch",
+    title: "Neerwatch — Water Monitoring Dashboard",
     description:
-      "A water observation and early-warning platform with monitoring dashboards.",
+      "A water monitoring and early-warning platform that presents observation data through a centralized dashboard.",
     image: "/images/projects/neerwatch.png",
     tags: ["Dashboard", "Monitoring"],
     link: "https://neerwatch.vercel.app/dashboard",
   },
   {
-    title: "MediOrchestra",
+    title: "MediOrchestra — Hospital Operations Platform",
     description:
-      "A hospital operations platform designed to organize workflows and operational information.",
+      "A hospital operations platform built to organize workflows and bring important operational information into one system.",
     image: "/images/projects/mediorchestra.png",
     tags: ["Healthcare", "Management System"],
     link: "https://hospital-orchestrator-phi.vercel.app/admin/dashboard",
   },
   {
-    title: "MediStock",
+    title: "MediStock — Medicine Availability Platform",
     description:
-      "A medicine discovery platform showing stock availability across government pharmacy facilities.",
+      "A medicine discovery platform that helps users view stock availability across government pharmacy facilities.",
     image: "/images/projects/medistock.png",
     tags: ["Healthcare", "Public Service"],
     link: "https://medistock-rzvf-gayep2jzj-nuras-projects-d28df836.vercel.app/",
   },
   {
-    title: "Everest Textile Mills",
+    title: "Everest Textile Mills — Textile Management Platform",
     description:
-      "A textile mill management platform covering factory operations and business workflows.",
+      "A textile mill management application designed to support factory operations and organize business workflows.",
     image: "/images/projects/everest.png",
     tags: ["Web Application", "Operations"],
     link: "https://everest-textile-mills.vercel.app/dashboard",
@@ -71,7 +71,6 @@ const projects = [
 
 export default function Projects() {
   const sliderRef = useRef<HTMLDivElement>(null);
-
   const isDragging = useRef(false);
   const startX = useRef(0);
   const startScrollLeft = useRef(0);
@@ -80,7 +79,6 @@ export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [pageCount, setPageCount] = useState(4);
 
-  // Calculate the number of carousel pages based on screen width
   useEffect(() => {
     const updatePages = () => {
       const isDesktop = window.innerWidth >= 768;
@@ -96,18 +94,13 @@ export default function Projects() {
     };
 
     updatePages();
-
     window.addEventListener("resize", updatePages);
 
-    return () => {
-      window.removeEventListener("resize", updatePages);
-    };
+    return () => window.removeEventListener("resize", updatePages);
   }, []);
 
-  // Update active pagination dot while scrolling
   const updateActive = () => {
     const slider = sliderRef.current;
-
     if (!slider) return;
 
     const index = Math.round(
@@ -119,10 +112,8 @@ export default function Projects() {
     );
   };
 
-  // Previous and next navigation
   const moveSlide = (direction: number) => {
     const slider = sliderRef.current;
-
     if (!slider) return;
 
     slider.scrollBy({
@@ -131,10 +122,8 @@ export default function Projects() {
     });
   };
 
-  // Navigate directly to a selected page
   const goToSlide = (index: number) => {
     const slider = sliderRef.current;
-
     if (!slider) return;
 
     slider.scrollTo({
@@ -143,7 +132,6 @@ export default function Projects() {
     });
   };
 
-  // Start mouse dragging
   const handlePointerDown = (
     e: PointerEvent<HTMLDivElement>
   ) => {
@@ -157,7 +145,6 @@ export default function Projects() {
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
-  // Move carousel while dragging
   const handlePointerMove = (
     e: PointerEvent<HTMLDivElement>
   ) => {
@@ -175,12 +162,10 @@ export default function Projects() {
     }
   };
 
-  // Stop dragging
   const handlePointerUp = () => {
     isDragging.current = false;
   };
 
-  // Prevent accidental project clicks after dragging
   const handleClickCapture = (
     e: MouseEvent<HTMLDivElement>
   ) => {
@@ -194,13 +179,13 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="bg-white px-4 py-24"
+      className="scroll-mt-28 bg-white px-4 pt-20 pb-16 md:pt-24 md:pb-20"
     >
       <div className="mx-auto max-w-6xl">
 
         {/* Heading */}
-        <div className="mb-10 flex items-center justify-between gap-4">
-          <h2 className="text-3xl font-bold leading-tight text-[#354052] md:text-4xl">
+        <div className="mb-10 flex items-center justify-between gap-4 sm:mb-12">
+          <h2 className="max-w-[75%] text-2xl font-bold leading-tight tracking-tight text-[#354052] sm:text-3xl md:max-w-none md:text-4xl">
             Let's have a look at
             <br />
             my{" "}
@@ -211,9 +196,9 @@ export default function Projects() {
 
           <a
             href="#contact"
-            className="rounded-full bg-[#ff853d] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#ed7028] hover:shadow-lg hover:shadow-orange-200"
+            className="shrink-0 whitespace-nowrap rounded-full bg-[#ff853d] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#ed7028] hover:shadow-lg hover:shadow-orange-200 sm:px-7"
           >
-            See All
+            See All <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -227,7 +212,7 @@ export default function Projects() {
           onPointerCancel={handlePointerUp}
           onLostPointerCapture={handlePointerUp}
           onClickCapture={handleClickCapture}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth cursor-grab active:cursor-grabbing pb-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex cursor-grab select-none snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {projects.map((project) => (
             <article
@@ -241,8 +226,8 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 aria-label={`Open ${project.title}`}
                 draggable={false}
-                className="group relative block aspect-video overflow-hidden rounded-2xl bg-[#f1f1f1]"
                 onDragStart={(e) => e.preventDefault()}
+                className="group relative block aspect-video overflow-hidden rounded-2xl bg-[#f1f1f1] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/50"
               >
                 <Image
                   src={project.image}
@@ -256,9 +241,11 @@ export default function Projects() {
                   }}
                 />
 
-                <span className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#ff853d] text-2xl text-white shadow-lg transition duration-300 group-hover:rotate-45 group-hover:scale-110">
+                <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#ff853d] text-2xl text-white shadow-lg transition-all duration-300 group-hover:rotate-45 group-hover:scale-110 group-hover:bg-[#263449] sm:h-12 sm:w-12">
                   ↗
                 </span>
+
+                <span className="absolute inset-0 bg-gradient-to-t from-[#171717]/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </a>
 
               {/* Project Tags */}
@@ -266,7 +253,7 @@ export default function Projects() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-[#f1f2f4] px-4 py-2 text-xs text-[#354052] transition hover:bg-orange-100 hover:text-orange-600"
+                    className="rounded-full border border-slate-200 bg-[#f7f8fa] px-3.5 py-2 text-xs font-medium text-[#354052] transition-colors duration-300 hover:border-orange-200 hover:bg-orange-50 hover:text-orange-600"
                   >
                     {tag}
                   </span>
@@ -274,21 +261,21 @@ export default function Projects() {
               </div>
 
               {/* Project Details */}
-              <div className="mt-5">
+              <div className="mt-4">
                 <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 text-xl font-bold text-[#354052] transition hover:text-[#ff853d]"
+                  className="group inline-flex max-w-full items-center gap-2 text-lg font-bold leading-snug text-[#354052] transition-colors duration-300 hover:text-[#ff853d] sm:text-xl"
                 >
-                  {project.title}
+                  <span>{project.title}</span>
 
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ff853d] text-white transition group-hover:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ff853d] text-sm text-white transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#263449]">
                     ↗
                   </span>
                 </a>
 
-                <p className="mt-3 max-w-xl text-sm leading-6 text-[#8794a8]">
+                <p className="mt-3 max-w-xl text-sm leading-7 text-[#8794a8]">
                   {project.description}
                 </p>
               </div>
@@ -298,12 +285,11 @@ export default function Projects() {
 
         {/* Carousel Controls */}
         <div className="mt-8 flex items-center justify-center gap-5">
-
           <button
             onClick={() => moveSlide(-1)}
             disabled={activeIndex === 0}
             aria-label="Previous projects"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 text-xl transition hover:border-orange-400 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 text-xl transition-all duration-300 hover:border-orange-400 hover:bg-orange-50 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-30"
           >
             ←
           </button>
@@ -334,18 +320,17 @@ export default function Projects() {
             onClick={() => moveSlide(1)}
             disabled={activeIndex >= pageCount - 1}
             aria-label="Next projects"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 text-xl transition hover:border-orange-400 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 text-xl transition-all duration-300 hover:border-orange-400 hover:bg-orange-50 hover:text-orange-600 disabled:cursor-not-allowed disabled:opacity-30"
           >
             →
           </button>
         </div>
 
         {/* Page Counter */}
-        <p className="mt-3 text-center text-xs text-neutral-400">
+        <p className="mt-3 text-center text-xs font-medium tracking-wider text-neutral-400">
           {String(activeIndex + 1).padStart(2, "0")} /{" "}
           {String(pageCount).padStart(2, "0")}
         </p>
-
       </div>
     </section>
   );
