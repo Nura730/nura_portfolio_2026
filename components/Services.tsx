@@ -5,12 +5,30 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const services = [
-  "UI/UX Design",
-  "Web Development",
-  "Automation",
-  "Cybersecurity",
-  "AI Solutions",
-  "Video Editing",
+  {
+    title: "UI/UX Design",
+    image: "/images/services/ui-ux.png",
+  },
+  {
+    title: "Web Development",
+    image: "/images/services/web-development.png",
+  },
+  {
+    title: "Automation",
+    image: "/images/services/automation.png",
+  },
+  {
+    title: "Cybersecurity",
+    image: "/images/services/cybersecurity.png",
+  },
+  {
+    title: "AI Solutions",
+    image: "/images/services/ai-solutions.png",
+  },
+  {
+    title: "Video Editing",
+    image: "/images/services/video-editing.png",
+  },
 ];
 
 export default function Services() {
@@ -52,7 +70,7 @@ export default function Services() {
           }}
         />
 
-        {/* Softer orange glow */}
+        {/* Orange glow */}
         <div className="pointer-events-none absolute -left-20 top-40 h-64 w-64 rounded-full bg-orange-600/35 blur-[90px]" />
         <div className="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-orange-500/25 blur-[100px]" />
 
@@ -86,7 +104,7 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Carousel */}
+        {/* Service Cards Carousel */}
         <div className="relative z-10 overflow-hidden">
           <div
             className="flex w-[600%] will-change-transform md:w-[200%]"
@@ -96,53 +114,90 @@ export default function Services() {
             }}
           >
             {services.map((service) => (
-              <div key={service} className="w-1/6 shrink-0 px-2.5">
-                <a
-                  href="#contact"
-                  aria-label={`Discuss ${service}`}
-                  className="group relative block overflow-hidden rounded-[24px] border border-white/10 bg-[#454545] shadow-[0_12px_30px_rgba(0,0,0,0.2)] transition-all duration-500 ease-out hover:-translate-y-2 hover:border-orange-300/50 hover:shadow-[0_22px_45px_rgba(255,133,61,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff853d] focus-visible:ring-offset-4 focus-visible:ring-offset-[#151515]"
-                >
-                  <div className="relative aspect-[831/1024] w-full overflow-hidden rounded-[24px]">
+              <div
+                key={service.title}
+                className="w-1/6 shrink-0 px-2.5"
+              >
+                <article className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-[#454545] shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition-all duration-500 hover:-translate-y-1 hover:border-white/25">
+
+                  {/* Card title header */}
+                  <div className="flex h-[88px] items-center border-b-[3px] border-white/30 px-6 md:px-8">
+                    <h3 className="text-lg font-semibold text-white transition-colors duration-300 group-hover:text-[#ffb477] md:text-2xl">
+                      {service.title}
+                    </h3>
+                  </div>
+
+                  {/* Generated service image */}
+                  <div className="relative h-[310px] overflow-hidden bg-[#454545] md:h-[350px]">
                     <Image
-                      src="/images/services/ui-ux-card.png"
-                      alt=""
+                      src={service.image}
+                      alt={`${service.title} service`}
                       fill
                       sizes="(max-width: 767px) 90vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
 
-                    {/* Card title */}
-                    <div className="absolute inset-x-0 top-0 flex h-[21%] items-center border-b border-white/30 bg-[#454545] px-5 transition-colors duration-300 group-hover:bg-[#505050] md:px-8">
-                      <h3 className="text-lg font-semibold text-white transition-colors duration-300 group-hover:text-[#ffb477] md:text-2xl">
-                        {service}
-                      </h3>
-                    </div>
-
-                    {/* Subtle hover overlay */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-orange-500/10 via-transparent to-white/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    {/* Bottom image shading */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
                   </div>
-                </a>
+
+                  {/* Curved arrow button cutout */}
+                  <div className="absolute bottom-0 right-0 rounded-tl-[48px] bg-[#151515] p-2">
+                    <a
+                      href="#contact"
+                      aria-label={`Discuss ${service.title}`}
+                      className="flex h-20 w-20 items-center justify-center rounded-full bg-[#17283e] text-5xl font-light text-white transition-all duration-300 group-hover:bg-[#ff853d] group-hover:rotate-45 md:h-24 md:w-24"
+                    >
+                      ↗
+                    </a>
+                  </div>
+
+                </article>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Carousel indicators */}
-        <div className="relative z-10 mt-8 flex justify-center gap-2">
-          {Array.from({ length: maxIndex + 1 }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => goTo(index)}
-              aria-label={`Go to service slide ${index + 1}`}
-              aria-current={activeIndex === index ? "true" : undefined}
-              className={`h-2.5 rounded-full transition-all duration-500 ${
-                activeIndex === index
-                  ? "w-9 bg-[#ff853d]"
-                  : "w-2.5 bg-white/70 hover:bg-[#ffb477]"
-              }`}
-            />
-          ))}
+        {/* Carousel Controls */}
+        <div className="relative z-10 mt-8 flex items-center justify-center gap-5">
+
+          <button
+            type="button"
+            onClick={() => goTo(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            aria-label="Previous services"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-xl text-white transition hover:border-[#ff853d] hover:bg-[#ff853d] disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            ←
+          </button>
+
+          {/* Indicators */}
+          <div className="flex items-center justify-center gap-2">
+            {Array.from({ length: maxIndex + 1 }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`Go to service slide ${index + 1}`}
+                aria-current={activeIndex === index ? "true" : undefined}
+                className={`h-2.5 rounded-full transition-all duration-500 ${
+                  activeIndex === index
+                    ? "w-9 bg-[#ff853d]"
+                    : "w-2.5 bg-white/70 hover:bg-[#ffb477]"
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => goTo(activeIndex + 1)}
+            disabled={activeIndex === maxIndex}
+            aria-label="Next services"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-xl text-white transition hover:border-[#ff853d] hover:bg-[#ff853d] disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            →
+          </button>
         </div>
 
         {/* Slide counter */}
