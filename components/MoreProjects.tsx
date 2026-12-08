@@ -4,7 +4,7 @@ const experiments = [
     number: "01",
     title: "AI Gesture Controller",
     description:
-      "A Python and machine learning project that explores controlling computer interactions through hand gestures.",
+      "An intelligent computer-control project built with Python and machine learning, enabling users to interact with their computer through real-time hand gestures.",
     category: "Machine Learning",
     status: "Built",
     statusStyle: "bg-emerald-100 text-emerald-700",
@@ -14,7 +14,7 @@ const experiments = [
     number: "02",
     title: "Machan Hub Expense",
     description:
-      "An expense tracking experiment designed to help roommates manage and split shared living costs.",
+      "A shared expense management concept designed for roommates to record everyday spending, divide household costs, and keep shared finances organized.",
     category: "Expense Management",
     status: "Experiment",
     statusStyle: "bg-blue-100 text-blue-700",
@@ -24,7 +24,7 @@ const experiments = [
     number: "03",
     title: "TicketX",
     description:
-      "A ticket-booking platform currently being developed to simplify event and ticket management.",
+      "An event ticket-booking platform in development, focused on simplifying ticket discovery, booking, and event management through a streamlined web experience.",
     category: "Web Development",
     status: "In Development",
     statusStyle: "bg-amber-100 text-amber-700",
@@ -34,13 +34,14 @@ const experiments = [
     number: "04",
     title: "ParkShare",
     description:
-      "An idea for connecting people who need parking with property owners who have unused parking spaces.",
+      "A parking-sharing startup concept that connects drivers looking for convenient parking with property owners who want to make their unused spaces available.",
     category: "Startup Concept",
     status: "Concept",
     statusStyle: "bg-purple-100 text-purple-700",
     icon: "🅿",
   },
 ];
+
 
 export default function MoreProjects() {
   return (
