@@ -8,6 +8,7 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SkillsTicker from "@/components/SkillsTicker";
+import MoreProjects from "@/components/MoreProjects";
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#f5f3ef] text-[#171717]">
@@ -19,6 +20,7 @@ export default function Home() {
   <About />
 <Projects />
 <SkillsTicker />
+<MoreProjects />
 <Contact />
 
 <Footer />

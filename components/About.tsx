@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="bg-white px-4 py-12 md:py-16">
+    <section id="about" className="scroll-mt-28 ...">
       <div className="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[30px] bg-[#f0f2f6] px-8 py-12 md:grid-cols-2 md:px-14 md:py-14">
 
         {/* Portrait */}

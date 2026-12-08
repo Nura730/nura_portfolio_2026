@@ -7,6 +7,24 @@ const navigation = [
   { label: "Contact", href: "#contact" },
 ];
 
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Nura730",
+    icon: "GH",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/nura-dev",
+    icon: "in",
+  },
+  {
+    label: "Email",
+    href: "mailto:arunshanmugavel12@gmail.com",
+    icon: "@",
+  },
+];
+
 export default function Footer() {
   return (
     <footer className="bg-white px-4 pb-6">
@@ -15,7 +33,7 @@ export default function Footer() {
         {/* Footer Heading */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-white/20 pb-10 sm:flex-row sm:items-center">
           <h2 className="text-3xl font-bold md:text-4xl">
-            Lets Connect there
+            Let's Connect there
           </h2>
 
           <a
@@ -46,13 +64,26 @@ export default function Footer() {
               technology.
             </p>
 
-            <a
-              href="mailto:arunshanmugavel12@gmail.com"
-              aria-label="Email Arun"
-              className="mt-5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sm transition hover:bg-[#ff853d]"
-            >
-              ✉
-            </a>
+            {/* Social Links */}
+            <div className="mt-6 flex flex-wrap gap-3">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.label === "Email" ? undefined : "_blank"}
+                  rel={
+                    social.label === "Email"
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  aria-label={social.label}
+                  title={social.label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-bold text-white transition hover:bg-[#ff853d]"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Navigation */}
@@ -89,7 +120,7 @@ export default function Footer() {
             </a>
 
             <h3 className="mb-3 mt-8 text-sm font-semibold text-[#ff853d]">
-              Get in touch
+              Let's work together
             </h3>
 
             <a
@@ -105,14 +136,14 @@ export default function Footer() {
         {/* Copyright */}
         <div className="flex flex-col justify-between gap-4 border-t border-white/20 pt-6 text-xs text-white/50 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} ARUN. All Rights Reserved.
+            © 2026 ARUN. All Rights Reserved.
           </p>
 
           <a
-            href="mailto:arunshanmugavel12@gmail.com"
+            href="#home"
             className="transition hover:text-[#ff853d]"
           >
-            Get in touch
+            Back to top ↑
           </a>
         </div>
       </div>

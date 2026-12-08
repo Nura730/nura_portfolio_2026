@@ -18,7 +18,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-white px-4 py-24">
+    <section id="contact" className="scroll-mt-28 bg-white px-4 py-24">
       <div className="mx-auto max-w-4xl text-center">
 
         {/* Heading */}
