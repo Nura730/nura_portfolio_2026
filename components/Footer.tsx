@@ -11,19 +11,45 @@ const socialLinks = [
   {
     label: "GitHub",
     href: "https://github.com/Nura730",
-    icon: "GH",
+    icon: "github" as const,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/nura-dev",
-    icon: "in",
+    icon: "linkedin" as const,
   },
   {
     label: "Email",
     href: "mailto:arunshanmugavel12@gmail.com",
-    icon: "@",
+    icon: "email" as const,
   },
 ];
+
+
+function SocialIcon({ type }: { type: "github" | "linkedin" | "email" }) {
+  if (type === "github") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.12-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.53.4.35.75 1.03.75 2.08v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+      </svg>
+    );
+  }
+
+  if (type === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM8 18.5H5V9h3v9.5ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 18.5h-3v-4.62c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.7h-3V9h2.88v1.3h.04c.4-.75 1.38-1.54 2.84-1.54 3.04 0 3.56 2 3.56 4.6v5.14Z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   return (
@@ -80,7 +106,7 @@ export default function Footer() {
                   title={social.label}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-bold text-white transition hover:bg-[#ff853d]"
                 >
-                  {social.icon}
+                  <SocialIcon type={social.icon} />
                 </a>
               ))}
             </div>
